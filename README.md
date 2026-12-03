@@ -12,7 +12,7 @@ Portfolio of **Simbarashe A. Kanyama (Sk_Official_Zw)**, a Zimbabwe-based softwa
 
 A responsive, static portfolio introducing my software engineering capabilities, academic FraudNetZW project, collaborative game-development experience at Codico Software Solutions, education and digital creativity. It is built with semantic HTML, modern CSS and lightweight vanilla JavaScript; there is no package installation or build step.
 
-The FraudNetZW system map is a conceptual illustration, not an application screenshot. The Digital Creativity tiles are explicitly labelled placeholders until approved original campaign material is added. Game cover art is linked from the official itch.io pages; project descriptions credit the publisher/team and distinguish my collaborative involvement.
+The FraudNetZW system map is a conceptual illustration, not an application screenshot. The Digital Creativity gallery includes an original Codico campaign composite, two Sons of the Soil gameplay promotional stills, and the official project trailer; the remaining slots are explicitly labelled placeholders. Game cover art is linked from the official itch.io pages; project descriptions credit the publisher/team and distinguish his collaborative involvement.
 
 ## Run locally
 

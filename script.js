@@ -28,21 +28,33 @@ document.addEventListener('keydown', (event) => {
 
 let savedTheme = null;
 try { savedTheme = localStorage.getItem('portfolio-theme'); } catch { /* Storage can be disabled; theme still works for this page. */ }
-if (savedTheme === 'light' || savedTheme === 'dark') root.dataset.theme = savedTheme;
 
-const updateThemeButton = () => {
-  const light = root.dataset.theme === 'light';
+const systemTheme = window.matchMedia('(prefers-color-scheme: light)');
+const applyTheme = (theme) => {
+  root.dataset.theme = theme;
+  themeMeta?.setAttribute('content', theme === 'light' ? '#f3f5f6' : '#0b0d10');
+  const light = theme === 'light';
   themeButton?.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
   themeButton?.setAttribute('title', light ? 'Switch to dark theme' : 'Switch to light theme');
 };
-updateThemeButton();
-themeMeta?.setAttribute('content', root.dataset.theme === 'light' ? '#f3f5f6' : '#0b0d10');
+
+if (savedTheme === 'light' || savedTheme === 'dark') {
+  applyTheme(savedTheme);
+} else {
+  applyTheme(systemTheme.matches ? 'light' : 'dark');
+}
+
+const followSystemTheme = (event) => {
+  let choice = null;
+  try { choice = localStorage.getItem('portfolio-theme'); } catch { /* Ignore unavailable storage. */ }
+  if (choice !== 'light' && choice !== 'dark') applyTheme(event.matches ? 'light' : 'dark');
+};
+systemTheme.addEventListener?.('change', followSystemTheme);
 
 themeButton?.addEventListener('click', () => {
-  root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
-  try { localStorage.setItem('portfolio-theme', root.dataset.theme); } catch { /* Ignore unavailable storage. */ }
-  themeMeta?.setAttribute('content', root.dataset.theme === 'light' ? '#f3f5f6' : '#0b0d10');
-  updateThemeButton();
+  const theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+  try { localStorage.setItem('portfolio-theme', theme); } catch { /* Ignore unavailable storage. */ }
+  applyTheme(theme);
 });
 
 const revealItems = document.querySelectorAll('.reveal');
