@@ -251,6 +251,10 @@
   .creative-featured figcaption { margin-top: 10px; font-size: 10px; font-weight: 600; }
   .creative-featured figcaption span { display: block; margin-top: 3px; color: var(--quiet); font-size: 8px; font-weight: 400; }
   .creative-still { grid-column: span 1; }
+  .poster-link { aspect-ratio: 16 / 11; background: #080b10; }
+  .creative-image-link.poster-link img { object-fit: contain; }
+  .logo-link { display: grid; place-items: center; background: #f3f4ef; }
+  .logo-link img { width: 72%; height: 72%; object-fit: contain; }
   .trailer-feature { display: grid; grid-template-columns: .7fr 1.3fr; gap: 18px; align-items: center; margin-top: 18px; padding: 18px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); }
   .trailer-copy h3 { margin-top: 8px; font-size: 22px; }
   .trailer-copy p:not(.eyebrow) { margin-top: 8px; color: var(--muted); font-size: 10px; line-height: 1.8; }
