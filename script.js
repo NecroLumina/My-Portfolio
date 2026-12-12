@@ -26,35 +26,51 @@ document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape') closeMenu();
 });
 
-let savedTheme = null;
-try { savedTheme = localStorage.getItem('portfolio-theme'); } catch { /* Storage can be disabled; theme still works for this page. */ }
-
+let themePreference = 'system';
+try {
+  const savedTheme = localStorage.getItem('portfolio-theme');
+  if (savedTheme === 'light' || savedTheme === 'dark' || savedTheme === 'system') {
+    themePreference = savedTheme;
+  }
+} catch { /* Storage can be disabled; the system theme still works for this page. */ }
 const systemTheme = window.matchMedia('(prefers-color-scheme: light)');
-const applyTheme = (theme) => {
+const resolveTheme = (preference) => preference === 'system'
+  ? (systemTheme.matches ? 'light' : 'dark')
+  : preference;
+const applyTheme = (theme, preference) => {
   root.dataset.theme = theme;
+  root.dataset.themeMode = preference;
   themeMeta?.setAttribute('content', theme === 'light' ? '#f3f5f6' : '#0b0d10');
-  const light = theme === 'light';
-  themeButton?.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
-  themeButton?.setAttribute('title', light ? 'Switch to dark theme' : 'Switch to light theme');
+  const nextPreference = { system: 'light', light: 'dark', dark: 'system' }[preference];
+  const formatTheme = (value) => value[0].toUpperCase() + value.slice(1);
+  const label = `Color theme: ${formatTheme(preference)}. Activate to switch to ${formatTheme(nextPreference)}.`;
+  themeButton?.setAttribute('aria-label', label);
+  themeButton?.setAttribute('title', label);
+  const icon = preference === 'system' ? '◐' : preference === 'light' ? '☼' : '☾';
+  const iconElement = themeButton?.querySelector('span');
+  if (iconElement) iconElement.textContent = icon;
 };
 
-if (savedTheme === 'light' || savedTheme === 'dark') {
-  applyTheme(savedTheme);
-} else {
-  applyTheme(systemTheme.matches ? 'light' : 'dark');
-}
+applyTheme(resolveTheme(themePreference), themePreference);
 
 const followSystemTheme = (event) => {
-  let choice = null;
-  try { choice = localStorage.getItem('portfolio-theme'); } catch { /* Ignore unavailable storage. */ }
-  if (choice !== 'light' && choice !== 'dark') applyTheme(event.matches ? 'light' : 'dark');
+  if (themePreference === 'system') applyTheme(event.matches ? 'light' : 'dark', themePreference);
 };
-systemTheme.addEventListener?.('change', followSystemTheme);
+if (systemTheme.addEventListener) systemTheme.addEventListener('change', followSystemTheme);
+else systemTheme.addListener(followSystemTheme);
 
 themeButton?.addEventListener('click', () => {
-  const theme = root.dataset.theme === 'light' ? 'dark' : 'light';
-  try { localStorage.setItem('portfolio-theme', theme); } catch { /* Ignore unavailable storage. */ }
-  applyTheme(theme);
+  themePreference = { system: 'light', light: 'dark', dark: 'system' }[themePreference];
+  try { localStorage.setItem('portfolio-theme', themePreference); } catch { /* Theme still works for this page. */ }
+  applyTheme(resolveTheme(themePreference), themePreference);
+});
+
+window.addEventListener('storage', (event) => {
+  if (event.key !== 'portfolio-theme') return;
+  themePreference = event.newValue === 'light' || event.newValue === 'dark' || event.newValue === 'system'
+    ? event.newValue
+    : 'system';
+  applyTheme(resolveTheme(themePreference), themePreference);
 });
 
 const revealItems = document.querySelectorAll('.reveal');
