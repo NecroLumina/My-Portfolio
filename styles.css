@@ -153,10 +153,23 @@
   .skill-card ul { margin-top: 13px; }
   .skill-card li { position: relative; padding: 5px 0 5px 12px; color: var(--muted); font-size: 9px; }
   .skill-card li::before { position: absolute; top: 13px; left: 0; width: 4px; height: 4px; border-radius: 50%; content: ""; background: var(--teal); }
-  .tool-row { display: flex; justify-content: space-between; gap: 20px; margin-top: 20px; padding: 15px 3px; border-bottom: 1px solid var(--line); }
+  .tool-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-top: 20px; padding: 15px 3px; border-bottom: 1px solid var(--line); }
   .tool-row > span { color: var(--quiet); font: 8px var(--mono); letter-spacing: .11em; }
-  .tool-row p { color: var(--muted); font-size: 10px; }
-  .tool-row i { padding-inline: 6px; color: var(--teal); font-style: normal; }
+  .tool-list { display: flex; flex: 1; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+  .tool-list li { display: flex; min-height: 34px; align-items: center; gap: 7px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 3px; color: var(--muted); font: 9px var(--mono); white-space: nowrap; }
+  .tool-icon { display: grid; width: 19px; height: 19px; place-items: center; }
+  .tool-icon svg { display: block; width: 19px; height: 19px; }
+  .tool-icon-html { color: #e44d26; }
+  .tool-icon-css { color: #1572b6; }
+  .tool-icon-js { color: #f7df1e; }
+  .tool-icon-python { color: #3776ab; }
+  .tool-icon-csharp { color: #68217a; }
+  .tool-icon-vs { color: #a879ff; }
+  .tool-icon-vscode { color: #29b6f6; }
+  .tool-icon-git { color: #f05032; }
+  .tool-icon-github { color: var(--ink); }
+  .tool-icon-unity { color: var(--ink); }
+  .tool-icon-blender { color: #f5792a; }
   .skills-note { margin-top: 12px; color: var(--quiet); font-size: 9px; }
   .projects-section { padding-top: 132px; }
   .project { overflow: hidden; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); }
@@ -339,6 +352,8 @@
     .intro-strip-inner::-webkit-scrollbar { display: none; }
     .section { padding-block: 82px; }
     .section-heading { align-items: start; flex-direction: column; gap: 13px; margin-bottom: 28px; }
+    .tool-row { flex-direction: column; gap: 12px; }
+    .tool-list { justify-content: flex-start; }
     .section-heading h2 { font-size: clamp(38px, 9vw, 56px); }
     .about-grid { grid-template-columns: 1fr; gap: 30px; }
     .skills-grid { grid-template-columns: 1fr 1fr; }
