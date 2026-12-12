@@ -37,6 +37,7 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
     <script src="script.js" defer></script>
+    <script type="module" src="hero-scene.js"></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -70,12 +71,23 @@
 
     <main id="main">
       <section class="hero shell" id="home" aria-labelledby="hero-title">
+        <div class="hero-visual" data-hero-scene aria-hidden="true">
+          <div class="hero-orb-fallback">
+            <span class="hero-orbit"></span>
+            <span class="hero-orb"></span>
+            <span class="hero-dust"></span>
+          </div>
+          <span class="hero-orb-shadow"></span>
+          <canvas class="hero-canvas"></canvas>
+          <span class="hero-scene-label">A PRACTICE OF BUILDING</span>
+        </div>
         <div class="hero-copy reveal">
-          <p class="eyebrow"><span class="status-dot"></span> SOFTWARE ENGINEER <span class="eyebrow-divider">/</span> ZIMBABWE</p>
-          <p class="hero-name">SIMBARASHE A. KANYAMA <span>·</span> SK_OFFICIAL_ZW</p>
-          <h1 id="hero-title">Engineering <em>intelligence</em><br />&amp; scalable systems<span class="accent-dot">.</span></h1>
-          <p class="hero-lede">2026 Diploma in Software Engineering graduate, Game Developer and Digital Creator turning ideas into practical software and thoughtful interactive experiences.</p>
-          <div class="hero-actions"><a class="button button-primary" href="#projects">Explore my work <span aria-hidden="true">↓</span></a><a class="button button-quiet" href="assets/Simbarashe-A-Kanyama-CV.pdf" download>Download CV <span aria-hidden="true">↓</span></a></div>
+          <p class="eyebrow"><span class="status-dot"></span> ZIMBABWE <span class="eyebrow-divider">/</span> OPEN TO OPPORTUNITIES</p>
+          <h1 id="hero-title">SIMBARASHE<br /><span class="hero-title-accent">KANYAMA</span><span class="hero-title-period">.</span></h1>
+          <p class="hero-role">Software Engineer <span>|</span> Game Developer <span>|</span> Digital Creator</p>
+          <p class="hero-tagline">ENGINEERING IDEAS. CREATING EXPERIENCES.<br /><span>BUILDING WHAT'S NEXT.</span></p>
+          <p class="hero-lede">2026 graduate with a Diploma in Software Engineering, building practical software and thoughtful interactive experiences.</p>
+          <div class="hero-actions"><a class="button button-primary" href="#projects">Explore My Work <span aria-hidden="true">↘</span></a><a class="button button-quiet" href="#contact">Let’s Connect <span aria-hidden="true">↗</span></a><a class="hero-cv" href="assets/Simbarashe-A-Kanyama-CV.pdf" download>Download CV <span aria-hidden="true">↓</span></a></div>
           <div class="hero-pills"><span><i class="pill-mark">✳</i> Software &amp; AI</span><span><i class="pill-mark">⌘</i> Game development</span><span><i class="pill-mark">◈</i> Digital creativity</span></div>
         </div>
         <a class="scroll-cue" href="#about"><span class="scroll-line"></span> SCROLL TO EXPLORE</a>

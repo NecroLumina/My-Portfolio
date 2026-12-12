@@ -16,7 +16,7 @@ The FraudNetZW system map is a conceptual illustration, not an application scree
 
 ## Run locally
 
-Open `index.html` in a browser or serve this directory using any static HTTP server. Google Fonts are an optional enhancement; local system fallbacks are provided.
+Serve this directory over HTTP (for example, `python -m http.server`) to preview the site; the optional 3D hero uses browser modules and will not load from a `file://` URL. Three.js and GSAP are loaded as pinned CDN modules, with a CSS sphere fallback when WebGL or the CDN is unavailable. No package installation or build step is required.
 
 ## Deploy
 
